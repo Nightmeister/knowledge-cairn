@@ -1,124 +1,121 @@
 # Design Intent
 
-*The operating experience Knowledge Cairn is built to create, and the design choices behind it.*
+*What Knowledge Cairn is built to get right, and the design choices behind it.*
 
 `DESIGN.md` is the human-facing rationale page.
 The methodology files are written for agents; this page is for deciding whether the system is worth adopting.
 
-## The claim
+## The Claim
 
 Knowledge Cairn is structured working memory for supervised AI-assisted development.
 
 The bet behind it: AI-assisted coding has a context-control problem before it has an autonomy problem.
 A capable agent reads code, writes code, discovers behavior, and carries a task forward faster than anyone can write down what it learned — and that knowledge lands in the worst place it could, the chat that happened to discover it.
 
-You already know the shape of what follows.
-A later session starts by reconstructing intent.
-A later agent re-pays for a fact the last one already learned.
-A decision from three weeks ago is a vague memory; a rule set in one prompt is missed in the next; a stale note keeps sounding current because nothing made it expire.
+Cairn moves that knowledge into the repository, next to the code, where it can be read, diffed, versioned, and corrected.
+The point is not tidier documents; it is to make knowledge changes visible enough to supervise.
+The chat becomes a workbench; the repository becomes the memory.
 
-Cairn moves that knowledge into the repository, next to the code, where it can be read, reviewed, diffed, versioned, and corrected.
-The chat becomes a workbench.
-The repository becomes the memory.
-
-## The failure mode
+## The Failure Mode
 
 The hard part is not that teams lack documentation.
-Most projects already have some mixture of README files, tickets, decision notes, comments, architecture diagrams, Slack threads, meeting notes, and tribal memory.
+Most projects already have some mixture of README files, ticketing, backlog lists, decision notes, code comments, architecture diagrams, Slack threads, meeting minutes, and tribal memory.
 The hard part is that none of them reliably behaves as working memory for an AI agent arriving cold.
 
 The agent needs to know what is true now, what is only assumed, what was decided, what is still open, what is safe to touch, what must not be touched, what command validates a change, and what prior work already discovered.
 If those answers are scattered, stale, or trapped in conversation history, the agent fills gaps by inference.
 That is useful for momentum and dangerous for correctness.
 
-The obvious answer is a diligent secretary: capture each material fact when it appears, file it where the next reader will find it, keep it reconciled with the code, and flag contradictions instead of smoothing them over.
-Humans do not reliably want to be that secretary.
-AI is the first worker in the room that does not mind the paperwork.
+## The Obvious Answer, and the Catch
+
+The obvious answer is a **diligent secretary**: capture each material fact when it appears, file it where the next reader will find it, keep it reconciled with the code, and flag contradictions instead of smoothing them over.
+Then, when the next task is defined, assemble its context out of what was filed rather than out of memory.
+Humans do not reliably want to be that secretary; AI is the first worker in the room that does not mind the paperwork.
 
 But AI also needs supervision.
 An agent can be instructed to maintain context and still violate its own instructions under task pressure.
-Cairn therefore does not treat memory as automatic accumulation.
-It treats memory as a controlled integration process.
-New knowledge can be proposed by the agent, but durable knowledge lands only through a human-reviewed gate.
+Cairn therefore does not treat memory as automatic accumulation, but rather as a controlled integration process.
+New knowledge can be proposed by the agent, and it lands at your approval, reviewable as a proposed change set before it becomes durable knowledge.
+That gate is not decorative: it is what keeps AI memory from becoming unreviewed authority.
 
-## The target experience
+## What It Should Get Right
 
-Cairn is built for a particular day-to-day feel.
+These are the properties Cairn is built to hold.
 
 A session should start oriented, not archaeological.
-The agent reads the compact baseline, the active task brief, and the relevant knowledge indexes, then starts from the current project state rather than from a reconstruction of old chats.
+The broadly loaded project knowledge, the code-owned orientation cache where code exists, and any active work's written scope and progress are all on disk before the session opens, so it starts from where the project actually is rather than from a reconstruction of old chats.
 
 A finding should not need to be discovered twice.
 If a task reveals how an internal system really behaves, that knowledge should either become durable project context or remain explicitly unresolved as an open question.
 It should not disappear because the conversation ended.
 
-A durable change should pass human eyes as a diff.
-Project knowledge should change the way source code changes: visible, reviewable, and reversible.
-The agent can prepare the update, but the human accepts the update.
+An idea should cost almost nothing to keep.
+Work generates them faster than it can absorb them — a refactor noticed mid-fix, a stale doc, a question nobody answered.
+When parked with enough context to make sense cold, they are the cheapest memory in the system.
+Without somewhere to park them, they die with the chat that had them.
+
+A durable change should be reviewable the way a code change is: visible, reversible, and never landed on the agent's own initiative.
+The proposal is there before it lands, when you ask; the final wording is always there afterward, in the committed change.
+Closing a task without reading that proposal is still your go-ahead, so it lands as drafted — the gate is yours to use, not a checkpoint that stops and waits for you.
+You command the update, and a conflict with an existing invariant stops for you before anything lands.
 
 A chat should be disposable.
 If the browser tab closes, the model changes, or the task moves to another machine, a fresh agent should resume from files.
 Conversational memory is allowed to be helpful; it is not allowed to be the system of record.
 
-Ceremony should scale with blast radius.
-A small fix between tracked tasks should remain a small fix: validate it, commit it, move on.
-The full lifecycle exists for work that earns tracking, not as a ritual tax on every edit.
-And work the human steers turn by turn — an improvement session, a design conversation, a debugging triage across related issues — is a first-class task shape, not a misfit the definition gate argues with.
+Ceremony should follow what the work needs, not what it weighs.
+The lifecycle exists to turn a tracked delta into durable knowledge, so work that will not be built on, explained later, or reviewed has nothing for it to turn — and should not pay for it.
+And work you steer turn by turn — an improvement session, a design conversation, a debugging triage across related issues — is a first-class task shape, not a misfit the system has to be talked into accepting.
 
 A project should be able to begin with Cairn, not only adopt it later.
 The conversation where a project's foundations are settled — stack, purpose, scope — is the densest reasons-producing event in its life, and it normally happens before any system exists to keep them.
-On an empty repository, onboarding therefore ends by opening a user-guided initiation task: the human thinks aloud or dictates, the agent captures the decisions and their reasons — rejected alternatives included — and the foundation lands as reviewed knowledge instead of chat history.
+Installing first is the difference between that conversation landing as reviewed knowledge, rejected alternatives included, and landing as chat history.
 
 The agent should be useful without becoming quietly authoritative.
 Inference is marked as inference.
 Open questions stay open.
 Conflicting evidence is surfaced rather than silently reconciled.
-Rules hold until a human changes them.
+Rules hold until you change them.
+None of that is a request you re-make each session; it is written into the context every session loads.
 
-## The operating model
+## The Operating Model
 
 Cairn separates current task state from durable project knowledge.
 That separation is the core of the system.
 
 Operational context answers: what are we doing right now?
-It holds the active task, progress notes, the current context bundle, and execution state that matters during the task.
+It holds the active task, progress notes, pending knowledge promotion, saved follow-ups, and execution state that matters during the task.
 It is allowed to be temporary, tactical, and incomplete.
 
 Durable knowledge answers: what should future tasks continue to know?
 It holds rules, invariants, accepted decisions, boundaries, explanations, evidence trails, maps, risks, and open questions.
 It is expected to remain current across tasks.
 
-The installed project uses three live context tiers.
-`ai-context/operational/` contains current task state.
-`ai-context/general/` contains broadly loaded project knowledge.
-`ai-context/situational/` contains task-relevant knowledge loaded on demand.
-Finished task records settle into `ai-context/archive/`, which is consulted for history and rationale rather than treated as live truth.
+The installed project carries that split as three live tiers plus the Archive, and the task lifecycle is the mechanism that keeps them from blurring.
+[README.md](README.md) names the tier directories and diagrams the lifecycle's four phases; what follows is what each phase is *for*.
 
-The task lifecycle is the mechanism that keeps those tiers from blurring.
-
-```text
-Selection  ->  Definition  ->  Execution  ->  Finalization
-(advise;       (write the      (do the work;  (promote durable
- you pick)      task brief)     optional        knowledge, archive,
-                                review gate)    reset, commit)
-```
-
-Selection surfaces what is worth doing next; the human picks.
-Definition makes the task explicit enough to execute and records the review boundary.
-Execution performs the work and captures material discoveries without pretending they are already durable truth.
-Finalization reconciles what changed, promotes durable knowledge, archives the task, resets operational state, and packages the result for review.
+Selection surfaces what is worth doing next; you pick.
+Definition makes the task explicit enough to execute.
+Execution performs the work and leaves material discoveries as breadcrumbs, without pretending they are already durable truth.
+At the end of Execution, a fresh pass derives the durable knowledge from the verified diff as a digest; Finalization lands it, archives the task, resets operational state, and commits the work.
 
 The lifecycle has this shape for two reasons.
 
-The first is supervision: making sure you got what you asked for.
-Definition bounds the ask (the brief) and anchors the diff (the base commit); the validation moments bound the proof, with commands you bind once — so the delta is reviewable against the ask, and "done" means your own checks pass: you fixed the yardstick in advance, and it stays fixed while the work happens.
-Review exists for what tests cannot check: whether the work matches the brief's intent.
+The first is supervision: the ask and the yardstick are both fixed in writing before the work, where the work cannot move them.
+Definition bounds the ask (the brief) and anchors the diff (the base commit); the validation commands are bound once, not renegotiated at the end.
+So the delta is reviewable against a statement of intent that could not drift, and "done" is a condition you set rather than a verdict the agent reaches.
+Review covers the gap tests leave — whether the work matches the brief's intent — and it is run by an agent that did not do the work.
+You invoke it; if the completed delta carries one of Cairn's high-risk shapes and no current pass covers it, the actual-delta classification records the concrete reason and the post-digest completion response recommends the independent pass.
+The same response offers `finalize` as the immediate alternative: Review stays optional, and the user's close command proceeds directly.
 
 The second is memory: doing work and accepting project knowledge are separate acts.
-Execution captures what the work teaches without pretending it is already durable truth, and Finalization is a phase of its own because that is where the human accepts it: the discoveries are promoted into the durable tiers as one reviewed step, the task record is archived, and the operational state resets so the next task starts clean.
+Execution leaves what the work teaches as breadcrumbs, without pretending it is already durable truth; Finalization is a phase of its own because that is where the knowledge is made durable, on your command.
+The digest is drafted by an agent that is cold, like the reviewer, because the author who just did the work is the worst-placed to see it whole.
+That cold read is deliberately amortized: once its draft stands, later work-product changes — including review-driven fixes — accumulate as one batch, Finalization reconciles exact bounded effects inline, and only an ambiguous or structurally changed batch spends another cold pass.
+On your command it lands in the durable tiers in one step, the task record is archived, and operational state resets so the next task starts clean.
 Without that step, everything a task learned would stay in the chat that learned it.
 
-## The knowledge model
+## The Knowledge Model
 
 Human readers naturally think in genres: requirements, decisions, external facts, discoveries, risks, assumptions, and open questions.
 Cairn keeps those distinctions, but it does not primarily file knowledge by human genre.
@@ -135,24 +132,11 @@ The detailed rationale for that model lives in `docs/knowledge-metadata-model.md
 The practical test is simple: when a fresh agent opens a file, the words should fire the right behavior without requiring a private tutorial.
 The vocabulary is therefore written in LLM-English: plain, explicit, and calibrated for a reader that arrives cold.
 
-## Why the system is shaped this way
-
-**Knowledge as code.**
-Project knowledge is versioned, diffable, reviewable, and maintained under the same discipline as source.
-The point is not to make documents prettier.
-The point is to make knowledge changes visible enough to supervise.
-
-**Human-gated by default.**
-New information never silently overwrites accepted knowledge.
-The agent may discover, infer, and propose.
-The human decides whether the project accepts the change.
-That gate is not decorative; it is how Cairn avoids turning AI memory into unreviewed authority.
+## Why the System Is Shaped This Way
 
 **By-construction over remembered duties.**
 Where a guarantee matters, Cairn tries to attach it to a step that must happen anyway.
-Definition records the base commit, so the review boundary exists before execution starts.
-Finalization is where durable knowledge is reconciled, so discoveries do not depend on someone remembering a separate documentation chore.
-The baseline's total size is checked by exact command, not by estimation.
+The digest is the clearest case: deriving durable knowledge from the diff at Finalization means capturing it never depends on the author — mid-task, pressured, sure the work is already done — remembering a separate documentation chore.
 Onboarding seams carry detect signatures, so an install can verify what it changed.
 
 **Code owns implementation truth; docs own reasons.**
@@ -162,11 +146,13 @@ Documentation should preserve what code alone does not: boundaries, decisions, r
 A doc that merely narrates the code is drift waiting to happen.
 A doc that explains why the code has its shape earns its keep.
 
-**Always current means no stale truth in live docs.**
-Durable knowledge states present truth.
-Superseded knowledge is removed from live files; git history and the task archive hold the past.
-This is stricter than ordinary documentation practice because AI readers mis-bind stale prose as current more readily than humans do.
-If a sentence is no longer true, it should not remain in the live knowledge tier as a historical aside.
+**Always current — the aim, honestly scoped.**
+Durable knowledge should state present truth: superseded knowledge is removed from live files, with git history and the task archive holding the past.
+This matters more than in ordinary documentation because AI readers mis-bind stale prose as current more readily than humans do.
+But it is a *consequence* of the stances above — knowledge as code; code owns the churning *what* — not a separate guarantee, and its enforcement is scoped rather than absolute.
+Staleness is scrubbed by construction where a task's diff touches a doc: the digest flags what it supersedes at Finalization.
+External facts, which drift unobservably, are re-verify-prompted rather than guaranteed, and a doc in an area no task has touched can lag until one reaches it.
+The aim holds; the guarantee reaches as far as the system can see change.
 
 **Tool- and stack-agnostic core.**
 Cairn assumes a git repository and an AI coding assistant.
@@ -175,7 +161,7 @@ Concrete commands are bound to validation moments inside the adopted project.
 The methodology supplies the operating shape; the project supplies the mechanics.
 
 **No installer program.**
-Onboarding, repair, upgrade, and extension setup are semantic operations, not blind patches.
+Onboarding, repair, upgrade, uninstall, and extension setup are semantic operations, not blind patches.
 The payload is prose that adopters are expected to edit.
 A conventional installer would have to assume pristine files or maintain a version database.
 Cairn instead asks the assistant to read the actual state, reconcile by meaning, propose before writing, and stop on anything unclassifiable.
@@ -186,13 +172,13 @@ Optional capabilities wire themselves through documented seams.
 A project that does not use a given extension should not carry its assumptions in the core.
 A project that does use one will get explicit wiring, self-checks, and a way back out.
 
-## What Cairn is not
+## What Cairn Is Not
 
 Cairn is not a spec-kit.
 It can carry requirements, but it does not prescribe a product-planning doctrine.
 
 Cairn is not an autonomous-agent framework.
-It is built for supervised AI work, where the human remains responsible for direction, acceptance, and interpretation.
+It is built for supervised AI work, where you remain responsible for direction, acceptance, and interpretation.
 
 Cairn is not a guardrail system in the mechanical sense.
 Its boundaries are written rules that a reading agent obeys — reliably enough to be worth writing, but nothing in Cairn technically prevents a violation.
@@ -208,12 +194,17 @@ It makes context inspectable; it does not make context correct by magic.
 Cairn is also not the right overhead for every repository.
 For a one-hour throwaway script, chat memory may be enough.
 For a project that will survive multiple sessions, multiple agents, multiple decisions, or multiple rounds of discovery, the cost of unmanaged context starts compounding.
-That is the point where Cairn is meant to pay for itself.
+That is the point where Cairn is meant to pay for itself — against a real price.
+Each tracked task asks for a brief before the work starts and a finalize pass at the end.
+Once, at install, you bind your validation commands and write your boundaries.
+Continuously, you own what no mechanism covers: reading knowledge changes as they land, and retiring what the project has outgrown.
+Cairn can make that discipline cheap to keep; it cannot keep it for you.
 
-## Why this repository does not run Cairn on itself
+## Why This Repository Does Not Run Cairn on Itself
 
 This repository is the product, not a project using the product.
 `system/` is kept as a faithful mirror of what lands in an adopted project, so everything that installs reads as it will read after installation.
+The build inputs that do not land verbatim — `adapters/` (remapped into `.claude/`) and `extensions/` (installed on demand) — sit beside it, not within.
 A live install at the repository root would place an operational `ai-context/` beside the payload `ai-context/`, making the repository harder for both visitors and onboarding agents to reason about.
 
 There is also a calibration reason.
@@ -223,9 +214,13 @@ A prose-only methodology repository is the least informative testbed for a syste
 Field reports therefore matter more than self-application.
 They show where the workflow holds, where the ceremony costs too much, which open questions deserve implementation, and which attractive ideas should stay unbuilt.
 
-## Where the deeper reasoning lives
+## Additional Documentation
 
-[docs/knowledge-metadata-model.md](docs/knowledge-metadata-model.md) explains the durable-knowledge metadata model and the vocabulary calibration method — and is the one rationale doc an adopted project can install, for editing durable knowledge in place.
+[docs/knowledge-metadata-model.md](docs/knowledge-metadata-model.md) explains the durable-knowledge metadata model and the vocabulary calibration method.
+
+[docs/general-catalog-model.md](docs/general-catalog-model.md) explains why `ai-context/general/` starts nearly empty and fills as work states things, rather than shipping a set of files to fill in.
+
+[docs/router-model.md](docs/router-model.md) explains why the always-loaded router names where your knowledge lives and carries none of it — and why one of those files is deliberately a cache of your own tree.
 
 [docs/open-questions.md](docs/open-questions.md) records candidate additions deliberately held back until real projects prove the need.
 

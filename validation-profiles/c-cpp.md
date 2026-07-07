@@ -1,35 +1,29 @@
 # C / C++
 
-Teaches the **build-system-native** shape: no script-runner, so the commands are build-system targets, and `fast-check` is the compiler itself.
+Teaches the **build-system-native** shape: no script-runner, so the commands are build-system targets, and `static-check` is the compiler itself.
 This is the natural home of the **runner-target form** — when a moment would hold several commands, bind it to one target instead (see the note below).
-Fills `../system/ai-context/operational/validation-commands.md` — replace the commands with your project's own.
+Fills `../system/ai-context/operational/validation.md` — replace the commands with your project's own.
 
-### `normalize-code` — may rewrite code
+## Moments
 
-1. `format` — `clang-format -i $(git ls-files '*.c' '*.h' '*.cpp' '*.hpp')`
+- `normalize`:
+  1. `format` — `clang-format -i $(git ls-files '*.c' '*.h' '*.cpp' '*.hpp')`
+- `verify`:
+  1. `build` — `cmake --build build`
+  2. `test` — `ctest --test-dir build`
 
-### `verify` — read-only; the point of no return
+`cmake --build build` writes the `build/` tree; keep `build/` in `.gitignore` — the binding depends on it (`verify` may write only ignored artifacts).
 
-1. `build` — `cmake --build build`
-2. `test` — `ctest --test-dir build`
+## Primitives
 
-### `normalize-docs` — may rewrite docs only
+- `focused-test` — `ctest --test-dir build -R <name>`
+- `static-check` — `cmake --build build` — the compiler is the check
 
-`not applicable` — no Markdown tooling in this project.
-
-### Verify-family primitives
-
-| Primitive | Command |
-|---|---|
-| **focused-test** | `ctest --test-dir build -R <name>` |
-| **fast-check** | `cmake --build build` — the compiler is the check |
-| **diff-hygiene** | `git diff --check` |
-
-### The runner-target form
+## The Runner-Target Form
 
 When a moment would hold several commands, the recommended form is a single target that your build system owns, bound as one entry.
 For example, a project with a `check` target binds `verify` to it:
-
-1. `check` — `cmake --build build --target check`
+- `verify`:
+  1. `check` — `cmake --build build --target check`
 
 The target sequences the build and the tests; the moment stays a single, honest entry.

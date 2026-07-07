@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="1400" height="700" fill="#ffffff"/>
+
+  <!-- eyebrow -->
+  <text x="700" y="56" text-anchor="middle" font-size="16" letter-spacing="2" fill="#898781">IN YOUR REVIEWED, TRUSTED KNOWLEDGE BASE</text>
+
+  <!-- the eight words -->
+  <rect x="290" y="76" width="820" height="78" rx="12" fill="#f9f9f7" stroke="#0b0b0b" stroke-opacity="0.10"/>
+  <text x="700" y="126" text-anchor="middle" font-size="30" font-style="italic" fill="#0b0b0b">&#8220;The cash field reflects the bank account balance.&#8221;</text>
+
+  <!-- trigger -->
+  <text x="700" y="200" text-anchor="middle" font-size="21" fill="#52514e">Mid-task, your agent finds code where the cash field does <tspan font-style="italic">not</tspan> match the bank balance.</text>
+  <text x="700" y="232" text-anchor="middle" font-size="21" font-weight="600" fill="#0b0b0b">What happens next depends entirely on what the agent <tspan font-style="italic">decided</tspan> that sentence actually means.</text>
+
+  <!-- distributor -->
+  <path d="M700 258 V276 M199 276 H1201 M199 276 V300 M533 276 V300 M867 276 V300 M1201 276 V300" fill="none" stroke="#c3c2b7" stroke-width="1.5"/>
+
+  <!-- card 1: requirement -->
+  <rect x="44" y="300" width="310" height="280" rx="12" fill="#ffffff" stroke="#0b0b0b" stroke-opacity="0.10"/>
+  <rect x="68" y="330" width="48" height="6" rx="3" fill="#2a78d6"/>
+  <text x="68" y="374" font-size="26" font-weight="700" fill="#0b0b0b">A requirement?</text>
+  <text x="68" y="412" font-size="21" fill="#52514e">Unfinished work.</text>
+  <text x="68" y="540" font-size="20" font-weight="700"><tspan fill="#2a78d6">&#8594;</tspan><tspan fill="#0b0b0b"> Perhaps go implement it.</tspan></text>
+
+  <!-- card 2: rule -->
+  <rect x="378" y="300" width="310" height="280" rx="12" fill="#ffffff" stroke="#0b0b0b" stroke-opacity="0.10"/>
+  <rect x="402" y="330" width="48" height="6" rx="3" fill="#eb6834"/>
+  <text x="402" y="374" font-size="26" font-weight="700" fill="#0b0b0b">A rule?</text>
+  <text x="402" y="412" font-size="21" fill="#52514e">A live bug.</text>
+  <text x="402" y="540" font-size="21" font-weight="700"><tspan fill="#eb6834">&#8594;</tspan><tspan fill="#0b0b0b"> Stop and flag it.</tspan></text>
+
+  <!-- card 3: target -->
+  <rect x="712" y="300" width="310" height="280" rx="12" fill="#ffffff" stroke="#0b0b0b" stroke-opacity="0.10"/>
+  <rect x="736" y="330" width="48" height="6" rx="3" fill="#1baf7a"/>
+  <text x="736" y="374" font-size="26" font-weight="700" fill="#0b0b0b">A target?</text>
+  <text x="736" y="412" font-size="21" fill="#52514e">Nothing is wrong yet:<tspan x="736" dy="29">this is where the system</tspan><tspan x="736" dy="29">is headed, not where</tspan><tspan x="736" dy="29">it stands.</tspan></text>
+  <text x="736" y="540" font-size="21" font-weight="700"><tspan fill="#1baf7a">&#8594;</tspan><tspan fill="#0b0b0b"> Leave the code alone.</tspan></text>
+
+  <!-- card 4: definition -->
+  <rect x="1046" y="300" width="310" height="280" rx="12" fill="#ffffff" stroke="#0b0b0b" stroke-opacity="0.10"/>
+  <rect x="1070" y="330" width="48" height="6" rx="3" fill="#eda100"/>
+  <text x="1070" y="374" font-size="26" font-weight="700" fill="#0b0b0b">A definition?</text>
+  <text x="1070" y="412" font-size="21" fill="#52514e">The code contradicts a<tspan x="1070" dy="29">description of reality:</tspan><tspan x="1070" dy="29">the doc is stale or</tspan><tspan x="1070" dy="29">the reading is wrong.</tspan></text>
+  <text x="1070" y="540" font-size="21" font-weight="700"><tspan fill="#eda100">&#8594;</tspan><tspan fill="#0b0b0b"> Verify before</tspan><tspan x="1092" dy="27" fill="#0b0b0b">touching anything.</tspan></text>
+
+  <!-- caption -->
+  <text x="700" y="656" text-anchor="middle" font-size="24" font-weight="700" fill="#0b0b0b">Same eight words, four different actions.</text>
+</svg>

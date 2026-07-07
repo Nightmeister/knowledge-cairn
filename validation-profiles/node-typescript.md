@@ -1,26 +1,38 @@
 # Node / TypeScript
 
-Teaches the **full multi-tool split**: a formatter and a linter as separate `normalize-code` entries, and a typechecker that verifies separately from the tests.
-Fills `../system/ai-context/operational/validation-commands.md` — replace the commands with your project's own.
+Teaches the **full multi-tool split**: a formatter and a linter as separate `normalize` entries, and a typechecker that verifies separately from the tests.
+Fills `../system/ai-context/operational/validation.md` — replace the commands with your project's own.
 
-### `normalize-code` — may rewrite code
+## Moments
 
-1. `format` — `npx prettier --write .`
-2. `lint-fix` — `npx eslint --fix .`
+- `normalize`:
+  1. `format` — `npx prettier --write .`
+  2. `lint-fix` — `npx eslint --fix .`
+- `verify`:
+  1. `typecheck` — `npx tsc --noEmit`
+  2. `test` — `npx vitest run`
 
-### `verify` — read-only; the point of no return
+## Primitives
 
-1. `typecheck` — `npx tsc --noEmit`
-2. `test` — `npx vitest run`
+- `focused-test` — `npx vitest run <path>`
+- `static-check` — `npx tsc --noEmit`
 
-### `normalize-docs` — may rewrite docs only
+## Scoping the Formatter
 
-1. `format-docs` — `npx prettier --write "**/*.md"`
+Prettier over `.` reformats the Cairn tree too; keep a `.prettierignore` excluding Cairn's own paths so it never rewrites Cairn's docs:
 
-### Verify-family primitives
+```text
+ai-context/
+AGENTS.md
+CLAUDE.md
+.agents/
+.claude/commands/cairn/
+.claude/agents/cairn-*.md
+.claude/skills/adversarial-reviewer/
+.claude/skills/documentation-auditor/
+.claude/skills/knowledge-digester/
+.claude/skills/task-selection-advisor/
+```
 
-| Primitive | Command |
-|---|---|
-| **focused-test** | `npx vitest run <path>` |
-| **fast-check** | `npx tsc --noEmit` |
-| **diff-hygiene** | `git diff --check` |
+The `.claude/skills/` entries bite only where the install copied skill mirrors because symlinks were unavailable; a symlinked mirror resolves into `.agents/`, already excluded.
+Everything else under `.claude/` is the project's own and stays in scope for the formatter.

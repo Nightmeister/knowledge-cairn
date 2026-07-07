@@ -1,25 +1,17 @@
 # Ruby on Rails
 
-Teaches the **honest no-typecheck case**: Ruby has no default static check, so `fast-check` is `not applicable`, and RuboCop's autocorrect is the `normalize-code` pass.
-Fills `../system/ai-context/operational/validation-commands.md` — replace the commands with your project's own.
+Teaches the **honest no-typecheck case**: Ruby has no default static check, so `static-check` is `not applicable`, and RuboCop's autocorrect is the `normalize` pass.
+Fills `../system/ai-context/operational/validation.md` — replace the commands with your project's own.
 
-### `normalize-code` — may rewrite code
+## Moments
 
-1. `autocorrect` — `bundle exec rubocop -A`
+- `normalize`:
+  1. `autocorrect` — `bundle exec rubocop -A`
+- `verify`:
+  1. `lint` — `bundle exec rubocop`
+  2. `test` — `bundle exec rspec`
 
-### `verify` — read-only; the point of no return
+## Primitives
 
-1. `lint` — `bundle exec rubocop`
-2. `test` — `bundle exec rspec`
-
-### `normalize-docs` — may rewrite docs only
-
-`not applicable` — no Markdown tooling in this project.
-
-### Verify-family primitives
-
-| Primitive | Command |
-|---|---|
-| **focused-test** | `bundle exec rspec <path>` |
-| **fast-check** | `not applicable` — Ruby has no default static check; bind `bundle exec srb tc` if the project uses Sorbet |
-| **diff-hygiene** | `git diff --check` |
+- `focused-test` — `bundle exec rspec <path>`
+- `static-check` — `not applicable` — Ruby has no default static check; bind `bundle exec srb tc` if the project uses Sorbet

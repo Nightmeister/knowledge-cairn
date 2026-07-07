@@ -4,7 +4,7 @@ The selection surface for Situational: one row per file, mirrored from each file
 Frontmatter is the per-file source of truth.
 
 Pick files from this table by task relevance; do not bulk-load Situational.
-The inclusion, maintenance, and promotion rules live in `README.md`.
+The inclusion, maintenance, and promotion rules live in `../methodology/situational-knowledge.md`.
 
 | File | Purpose | Use When |
 |---|---|---|
