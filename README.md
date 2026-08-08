@@ -127,7 +127,7 @@ Cairn ships agent **skills** — focused, mostly read-only roles the assistant i
 The canonical skill files install under `.agents/skills/`.
 With Claude Code, onboarding also wires the same four as `/cairn:*` slash commands and read-only subagents — thin adapters pointing back at the canonical methodology, never a second source of truth ([ADOPTING.md](ADOPTING.md) has the detail).
 
-Optional add-ons install separately from the core, on request, each through its own seam list (`extensions/`); none ship in this release.
+Optional add-ons install separately from the core, on request, each through its own seam list (`extensions/`); Knowledge Cairn Index is the first shipped extension.
 
 ## Design Stance
 

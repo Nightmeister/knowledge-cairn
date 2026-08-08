@@ -2,6 +2,23 @@
 
 All notable changes to Knowledge Cairn are documented here.
 
+## Unreleased
+
+### Extensions
+
+- Knowledge Cairn Index is the first working optional extension: a repository-local Rust CLI with a custom base/delta lexical index, Cairn-tier routing, incremental updates, structural verification, local session metrics, a versioned retrieval corpus, repository-search comparisons, and a controlled task-level evaluation protocol.
+- Core remains extension-unaware; the Index package owns its semantic install, repair, upgrade, lifecycle, agent-guidance, and uninstall seams, while extension delivery infrastructure stays outside this repository.
+- Index installation now inspects and proposes repository-specific source globs for user confirmation, and its test fixtures use a process-local sequence so parallel tests never contend for one temporary writer lock.
+- Index installs build the packaged extension source in a temporary directory with Rust 1.75 or newer and Cargo, copy only the executable into the target project, and remove the temporary build output.
+- Installed Index guidance invokes `.cairn/bin/cairn-index` directly and does not depend on repository-specific `PATH` configuration.
+- The installed evaluation corpus targets framework knowledge and leaves project-specific code targets to user-authored additions.
+- Index now uses scoped exact repository search first for stable identifiers and invokes `task-context` or `before-edit` only when exact routing cannot identify the next evidence.
+- Intent packs default to eight files with two locations each, agent retrieval uses a compact line-oriented format with JSON available through `--json`, ordinary `search` omits snippets unless `--snippets` is passed, and usage metrics count retrieval-command output bytes separately from snippet bytes.
+- Intent freshness fingerprints include content hashes for dirty, staged, and untracked files, preventing repeated edits under an unchanged Git status from reusing stale chunks.
+- Intent invocations, evaluation runs, and warm search benchmarks reuse one decoded base/delta pair, effective snapshot, freshness check, and result-ID map; the ranking hot path also avoids per-posting term-string clones and computes field statistics in one pass.
+- Index format 2 omits duplicated source text, merges existing postings for update and compaction, and reads only ranked source files with one per-query file cache; its internal version no longer belongs to user configuration, and the disposable index is rebuilt instead of migrated after a format change.
+- Code retrieval decomposes `snake_case`, `camelCase`, and `PascalCase` identifiers while retaining their whole and exact forms, and file-level ranking prevents several internal chunks from consuming several result slots.
+
 ## v0.2.0 — 2026-07-28
 
 A large incremental release: the payload is reorganized around a dedicated methodology tier, onboarding becomes a full multi-mode installer, and Finalization gains a digest step.

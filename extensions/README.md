@@ -5,7 +5,7 @@ Optional add-ons to core Cairn.
 Each extension instead wires its own **seams** into the core files at install and removes them at uninstall.
 Install one only if you want it; most projects start with none.
 
-No extensions are bundled in this release; this directory documents the mechanism so one can be written, installed, and removed against it.
+`index/` is the first bundled extension; this file defines the mechanism it and later extensions follow.
 
 Path references in this file resolve against the **target project root** — the repository an extension installs into — not this directory.
 
@@ -41,6 +41,8 @@ Install reads the list forward; uninstall reads it backward.
 ### Principles
 
 - **Extension owns its wiring; core stays unaware.** Fresh core reads as if no extension exists.
+- **No framework-repository delivery infrastructure.** An extension may carry source and local checks, but it never adds CI, release workflows, or tracked build artifacts to this repository.
+  When an extension needs a built artifact, its install procedure builds it in the target project; any separately operated distribution stays outside Cairn and never becomes an install dependency.
 - **Never assume pristine** — read and compare before writing.
 - **Detection over registry.** "Is X installed?" is answered by finding its seams in the actual files, not by trusting a stored manifest (which can itself drift).
   There is deliberately no active-extensions registry.

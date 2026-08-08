@@ -1,0 +1,71 @@
+schema_version: 1
+queries:
+  - id: situational-routing
+    query: "When does an agent load Situational knowledge for a task?"
+    scope: knowledge
+    tiers: [situational, methodology]
+    expected:
+      - path: ai-context/methodology/situational-knowledge.md
+    k: 5
+    tags: [natural-language, tier-routing]
+    baseline:
+      rg_patterns: ["Use When", "Situational files"]
+
+  - id: load-when-metadata
+    query: "load_when"
+    scope: knowledge
+    tiers: [situational, methodology]
+    expected:
+      - path: ai-context/methodology/frontmatter.md
+        heading: "Fields"
+      - path: ai-context/situational/index.md
+    k: 10
+    tags: [exact-knowledge, tier-routing]
+    baseline:
+      rg_patterns: ["load_when"]
+
+  - id: archive-history
+    query: "Archive records are not doctrine; investigate why a prior implementation happened"
+    scope: knowledge
+    tiers: [archive, methodology]
+    expected:
+      - path: ai-context/methodology/archive.md
+    k: 5
+    tags: [natural-language, archive-history, archive]
+    baseline:
+      rg_patterns: ["They are not doctrine", "historical"]
+
+  - id: operational-provisional
+    query: "Operational state holds active work before durable promotion"
+    scope: knowledge
+    tiers: [operational, methodology]
+    expected:
+      - path: ai-context/methodology/startup/knowledge-model.md
+        heading: "Operational"
+    k: 10
+    tags: [natural-language, tier-routing]
+    baseline:
+      rg_patterns: ["Durable Changes", "Operational"]
+
+  - id: general-authority
+    query: "Which knowledge is always loaded for every frame?"
+    scope: knowledge
+    tiers: [general, methodology]
+    expected:
+      - path: ai-context/methodology/startup/knowledge-model.md
+        heading: "General"
+    k: 5
+    tags: [natural-language, tier-routing]
+    baseline:
+      rg_patterns: ["every frame", "Always Loaded"]
+
+  - id: finalization-human-gate
+    query: "Who decides whether durable knowledge is accepted and applied at Finalization?"
+    scope: knowledge
+    tiers: [methodology]
+    expected:
+      - path: ai-context/methodology/finalization.md
+    k: 10
+    tags: [natural-language, tier-routing]
+    baseline:
+      rg_patterns: ["user's go", "finalize"]

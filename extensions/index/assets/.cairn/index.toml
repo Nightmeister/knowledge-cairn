@@ -1,0 +1,23 @@
+[index]
+storage = ".cairn/index"
+
+[sources]
+respect_gitignore = true
+max_file_size = "2MiB"
+
+[knowledge]
+include = ["ai-context/**/*.md"]
+exclude = []
+
+[code]
+include = ["src/**", "tests/**"]
+exclude = ["**/vendor/**", "**/node_modules/**", "**/target/**"]
+
+[search]
+default_limit = 8
+archive_by_default = false
+methodology_by_default = false
+
+[telemetry]
+enabled = true
+store_query_text = false

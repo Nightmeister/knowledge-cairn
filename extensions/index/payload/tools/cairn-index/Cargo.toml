@@ -1,0 +1,17 @@
+[package]
+name = "cairn-index"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Disposable local lexical index for Knowledge Cairn repositories"
+license = "MIT-0"
+repository = "https://github.com/escogido/knowledge-cairn"
+
+[[bin]]
+name = "cairn-index"
+path = "src/main.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
