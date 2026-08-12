@@ -2,6 +2,13 @@
 
 All notable changes to Knowledge Cairn are documented here.
 
+## Unreleased
+
+### Extensions
+
+- Add the optional Initiatives extension for coordinating several independently finalized tasks toward one larger result.
+  It installs extension-owned Operational state, a separate Archive record family for closed Initiatives, task-linking and Finalization seams, candidate and Review context, and a Claude Code command without adding Initiative awareness to core.
+
 ## v0.2.0 — 2026-07-28
 
 A large incremental release: the payload is reorganized around a dedicated methodology tier, onboarding becomes a full multi-mode installer, and Finalization gains a digest step.
