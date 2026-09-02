@@ -2,6 +2,13 @@
 
 All notable changes to Knowledge Cairn are documented here.
 
+## Unreleased
+
+### Extensions
+
+- Add the optional Task Plans extension for deriving a detailed, revisioned execution route from every accepted Task Brief.
+  It installs extension-owned Operational plan state, planner-only contract and route maintenance, model-independent Execution handoffs, explicit replanning handoffs, Task Progress integration, and Finalization and Abandonment seams without adding Task Plan awareness to core.
+
 ## v0.2.0 — 2026-07-28
 
 A large incremental release: the payload is reorganized around a dedicated methodology tier, onboarding becomes a full multi-mode installer, and Finalization gains a digest step.

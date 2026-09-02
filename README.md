@@ -127,7 +127,8 @@ Cairn ships agent **skills** — focused, mostly read-only roles the assistant i
 The canonical skill files install under `.agents/skills/`.
 With Claude Code, onboarding also wires the same four as `/cairn:*` slash commands and read-only subagents — thin adapters pointing back at the canonical methodology, never a second source of truth ([ADOPTING.md](ADOPTING.md) has the detail).
 
-Optional add-ons install separately from the core, on request, each through its own seam list (`extensions/`); none ship in this release.
+Optional add-ons install separately from the core, on request, each through its own seam list (`extensions/`).
+The bundled [Task Plans extension](extensions/task-plans/) adds a detailed, resumable execution route beside each Task Brief while leaving the brief authoritative and recording actual execution in Task Progress.
 
 ## Design Stance
 
@@ -204,7 +205,7 @@ system/                 what will be copied into your repo during onboarding
     knowledge-cairn.md  what Cairn is, and the installed-version provenance note
   .agents/skills/       the core agent skills
 adapters/               per-assistant wiring — Claude Code commands and subagents
-extensions/             optional add-ons
+extensions/             optional add-ons — includes the separately installed Task Plans extension
 validation-profiles/    example validation bindings, one per stack
 onboarding.md           the procedure your assistant follows — install, repair, upgrade
 AGENTS.md               instructions for agents in THIS repo — points to onboarding

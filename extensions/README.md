@@ -5,9 +5,14 @@ Optional add-ons to core Cairn.
 Each extension instead wires its own **seams** into the core files at install and removes them at uninstall.
 Install one only if you want it; most projects start with none.
 
-No extensions are bundled in this release; this directory documents the mechanism so one can be written, installed, and removed against it.
+Bundled extensions live in their own subdirectories and install only on request; core remains unchanged until an extension's seam walk runs in a target project.
+
+| Extension | Purpose |
+|---|---|
+| `<cairn>/extensions/task-plans/` | add a detailed, resumable execution route beside each accepted Task Brief while Task Progress records what actually happened |
 
 Path references in this file resolve against the **target project root** — the repository an extension installs into — not this directory.
+A path prefixed with `<cairn>/` instead resolves against the Cairn clone root.
 
 ## Installing and Uninstalling
 
@@ -58,7 +63,7 @@ Each seam in an extension's `README.md` carries:
 |---|---|
 | **intent** | what capability the seam wires, in plain terms — so "equivalent under drift" is judgeable and uninstall knows what hole it is healing |
 | **anchor** | the *semantic* location, not a line number (e.g. "the Skills table in `AGENTS.md`") |
-| **canonical** | the exact text as it appears in pristine core — a reference target, not a match key |
+| **canonical** | the exact text at an edit seam's pristine-core anchor, or the exact source artifact for a new-file seam — a reference target, not a match key |
 | **detect** | the signature that answers "is this already here?" (a skill name, filename, or distinctive phrase); also what uninstall greps for |
 | **reconcile** | acceptable drift and what to do about it |
 | **stop-and-ask** | the conditions that must halt install/uninstall |
